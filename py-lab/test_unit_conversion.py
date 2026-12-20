@@ -35,14 +35,8 @@ def test_unknown_conversion():
     with pytest.raises(ValueError):
         convert_units("ALT", 40, "U/L", "mmol/L")
 
-
-def test_creatinine_invalid_unit_format():
-    with pytest.raises(ValueError):
-        convert_units(
-            "Creatinine", 1, "mg/dl", "umol/L"
-        )
-
-def test_creatinine_invalid_unit_format():
+ 
+def test_alias_units_are_normalized():
     assert convert_units(
         "Creatinine", 1, "mg/dl", "umol/L"
     ) == pytest.approx(88.4)
@@ -53,3 +47,8 @@ def test_unlisted_unit_spelling():
         convert_units(
             "Creatinine", 1, "MG/DL", "µmol/L"
         )
+
+def test_same_unit_with_different_aliases():
+    assert convert_units(
+        "Glucose", 5.0, "mg/dl", "mg/dL"
+    ) == 5.0

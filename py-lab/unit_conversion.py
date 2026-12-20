@@ -17,11 +17,12 @@ def convert_units(test_name, value, from_unit, to_unit):
     if value is None:
         return None
 
-    if from_unit == to_unit:
-        return value
-
+    # Normalize units before comparing
     from_unit = UNIT_ALIASES.get(from_unit, from_unit)
     to_unit = UNIT_ALIASES.get(to_unit, to_unit)
+
+    if from_unit == to_unit:
+        return value
 
     key = (test_name, from_unit, to_unit)
 
